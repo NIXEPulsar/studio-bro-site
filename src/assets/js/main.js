@@ -67,6 +67,8 @@
   // Formulaire de contact
   if (!form) return;
   const status = $('#f-status');
+  const done = $('#f-done');
+  $('#f-again')?.addEventListener('click', () => { form.classList.remove('done'); done.hidden = true; $('#f-name')?.focus(); });
   const msgs = {
     name: 'Indiquez votre nom.',
     email: 'Indiquez une adresse e-mail valide.',
@@ -115,10 +117,13 @@
       const ok = res.ok && (data.ok === true || data.success === true || data.success === 'true');
       if (!ok) throw new Error(data.error || data.message || res.status);
       form.reset();
-      status.className = 'f-status ok';
-      status.textContent = status.dataset.ok;
+      status.textContent = '';
+      form.classList.add('done');
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch {
-      status.className = 'f-status';
+      status.className = 'f-status err-msg';
       status.textContent = status.dataset.err;
     } finally {
       form.classList.remove('sending');

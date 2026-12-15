@@ -215,6 +215,12 @@ export const contact = (c) => {
       <p class="f-legal">Vos informations servent uniquement à vous répondre. <a href="/mentions-legales/#donnees">En savoir plus</a>.</p>
       <button class="btn btn-light btn-full" type="submit">Envoyer ma demande${icon.arrow}</button>
       <p class="f-status" id="f-status" role="status" aria-live="polite" data-ok="${esc(s.success)}" data-err="${esc(s.error)}"></p>
+      <div class="f-done" id="f-done" tabindex="-1" hidden>
+        <span class="f-done-ic">${icon.check}</span>
+        <p class="f-done-t">C'est envoyé !</p>
+        <p class="f-done-p">${esc(s.success)}</p>
+        <button class="btn btn-ghost" type="button" id="f-again">Envoyer un autre message</button>
+      </div>
     </form>
   </div>
 </section>`;
