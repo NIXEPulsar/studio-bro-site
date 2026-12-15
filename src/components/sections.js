@@ -1,0 +1,209 @@
+import { esc, list, icon } from '../lib/html.js';
+import { heroVisual } from './hero-visual.js';
+
+// ---------- Accueil ----------
+export const hero = (c) => {
+  const h = c.hero;
+  const media = h.video
+    ? `<div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata"${h.poster ? ` poster="${esc(h.poster)}"` : ''}><source src="${esc(h.video)}" type="video/mp4"></video></div>`
+    : '';
+  return `
+<section class="hero${h.video ? ' has-video' : ''}" aria-labelledby="hero-title">
+  ${media}
+  <div class="hero-in">
+    <h1 id="hero-title" class="hero-title rv">${esc(h.title)}</h1>
+    <div class="hero-text">
+      <p class="hero-tag rv">${esc(h.tagline)}</p>
+      <p class="hero-sub rv">${esc(h.subtitle)}</p>
+      <div class="hero-cta rv">
+        <a class="btn btn-light" href="${esc(h.ctaPrimary.href)}">${esc(h.ctaPrimary.label)}${icon.arrow}</a>
+        <a class="btn btn-ghost" href="${esc(h.ctaSecondary.href)}">${esc(h.ctaSecondary.label)}</a>
+      </div>
+    </div>
+    ${h.video ? '' : `<div class="hero-art rv">${heroVisual()}</div>`}
+  </div>
+</section>`;
+};
+
+// ---------- Bénéfices + secteurs ----------
+export const benefits = (c) => `
+<section class="band light" aria-labelledby="benef-title">
+  <div class="wrap">
+    <h2 id="benef-title" class="h2 rv">${esc(c.benefits.title)}</h2>
+    <ul class="benef">
+      ${list(c.benefits.items, (b) => `<li class="rv"><span class="benef-ic">${icon.check}</span><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></li>`)}
+    </ul>
+  </div>
+</section>
+<section class="band sectors" aria-labelledby="sect-title">
+  <div class="wrap sect-grid">
+    <h2 id="sect-title" class="h3 rv">${esc(c.sectors.title)}</h2>
+    <ul class="sect-list">
+      ${list(c.sectors.items, (s) => `<li class="rv">${esc(s)}</li>`)}
+    </ul>
+  </div>
+</section>`;
+
+// ---------- Services ----------
+export const services = (c) => `
+<section class="band light" id="services" aria-labelledby="serv-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="serv-title" class="h2 rv">${esc(c.services.title)}</h2>
+      <p class="lead rv">${esc(c.services.intro)}</p>
+    </div>
+    <div class="serv">
+      ${list(c.services.items, (s) => `
+      <article class="serv-card rv" id="service-${esc(s.id)}">
+        <h3>${esc(s.title)}</h3>
+        <p>${esc(s.text)}</p>
+        <ul>${list(s.points, (p) => `<li>${esc(p)}</li>`)}</ul>
+        <a class="link" href="#contact" data-service="${esc(s.title)}">Demander ce service${icon.arrow}</a>
+      </article>`)}
+    </div>
+  </div>
+</section>`;
+
+// ---------- Réalisations ----------
+const projectCard = (p) => {
+  const thumb = p.poster
+    ? `<img src="${esc(p.poster)}" alt="" loading="lazy" decoding="async">`
+    : p.video
+      ? `<video src="${esc(p.video)}#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>`
+      : '';
+  const meta = `<span class="w-meta"><span class="w-cat">${esc(p.category || '')}</span><span class="w-title">${esc(p.title)}</span>${p.client ? `<span class="w-client">${esc(p.client)}</span>` : ''}</span>`;
+  if (p.video) {
+    return `<li class="w-item rv"><button class="w-card" type="button" data-video="${esc(p.video)}" data-title="${esc(p.title)}">${thumb}<span class="w-play">${icon.play}</span>${meta}</button></li>`;
+  }
+  if (p.link) {
+    return `<li class="w-item rv"><a class="w-card" href="${esc(p.link)}" target="_blank" rel="noopener">${thumb}<span class="w-play">${icon.play}</span>${meta}</a></li>`;
+  }
+  return `<li class="w-item rv"><div class="w-card">${thumb}${meta}</div></li>`;
+};
+
+export const work = (c) => {
+  const w = c.work;
+  const items = w.projects.length
+    ? list(w.projects, projectCard)
+    : list(w.placeholders, (cat) => `
+      <li class="w-item rv"><div class="w-card w-empty"><span class="w-frame" aria-hidden="true"></span><span class="w-meta"><span class="w-cat">${esc(cat)}</span><span class="w-title">${esc(w.placeholderLabel)}</span></span></div></li>`);
+  return `
+<section class="band dark" id="realisations" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="work-title" class="h2 rv">${esc(w.title)}</h2>
+      <p class="lead rv">${esc(w.intro)}</p>
+    </div>
+    <ul class="work">${items}</ul>
+    <div class="work-cta rv">
+      <p>Votre établissement pourrait être le prochain.</p>
+      <a class="btn btn-light" href="#contact">Discuter de votre projet${icon.arrow}</a>
+    </div>
+  </div>
+  <dialog class="player" id="player" aria-label="Lecture vidéo">
+    <button class="player-x" type="button" aria-label="Fermer">${icon.close}</button>
+    <video controls playsinline></video>
+  </dialog>
+</section>`;
+};
+
+// ---------- Méthode ----------
+export const process = (c) => `
+<section class="band anth" aria-labelledby="proc-title">
+  <div class="wrap">
+    <h2 id="proc-title" class="h2 rv">${esc(c.process.title)}</h2>
+    <ol class="steps">
+      ${list(c.process.steps, (s) => `<li class="rv"><span class="dot" aria-hidden="true"></span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`)}
+    </ol>
+  </div>
+</section>`;
+
+// ---------- Offres ----------
+export const offers = (c) => `
+<section class="band light" id="offres" aria-labelledby="off-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="off-title" class="h2 rv">${esc(c.offers.title)}</h2>
+      <p class="lead rv">${esc(c.offers.note)}</p>
+    </div>
+    <div class="offers">
+      ${list(c.offers.items, (o) => `
+      <article class="offer rv${o.featured ? ' featured' : ''}">
+        <h3>${esc(o.title)}</h3>
+        <p>${esc(o.text)}</p>
+        <ul>${list(o.points, (p) => `<li>${icon.check}${esc(p)}</li>`)}</ul>
+        <a class="btn ${o.featured ? 'btn-light' : 'btn-dark'}" href="#contact" data-service="${esc(o.cta.service)}">${esc(o.cta.label)}${icon.arrow}</a>
+      </article>`)}
+    </div>
+  </div>
+</section>`;
+
+// ---------- À propos ----------
+export const about = (c) => {
+  const a = c.about;
+  return `
+<section class="band light about" id="apropos" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-top">
+      <h2 id="about-title" class="h2 rv">${esc(a.title)}</h2>
+      <p class="lead rv">${esc(a.text)}</p>
+    </div>
+    <div class="partners">
+      ${list(a.partners, (p) => `
+      <figure class="partner rv">
+        <div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="Portrait de ${esc(p.name)}" loading="lazy" decoding="async">` : '<span class="ph-empty" aria-hidden="true"><svg viewBox="0 0 120 150"><circle cx="60" cy="56" r="24"/><path d="M18 150c4-34 20-52 42-52s38 18 42 52"/></svg></span>'}</div>
+        <figcaption><strong>${esc(p.name)}</strong><span>${esc(p.role)}</span><p>${esc(p.bio)}</p></figcaption>
+      </figure>`)}
+    </div>
+    <ul class="values">
+      ${list(a.values, (v) => `<li class="rv"><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></li>`)}
+    </ul>
+  </div>
+</section>`;
+};
+
+// ---------- Contact ----------
+const opt = (arr) => list(arr, (o) => `<option value="${esc(o)}">${esc(o)}</option>`);
+
+export const contact = (c) => {
+  const s = c.contactSection;
+  return `
+<section class="band dark contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-intro">
+      <h2 id="contact-title" class="h2 rv">${esc(s.title)}</h2>
+      <p class="lead rv">${esc(s.text)}</p>
+      <p class="muted rv">${esc(c.contact.responseNote)}</p>
+      <div class="contact-btns rv">
+        ${c.contact.email ? `<a class="btn btn-ghost" href="mailto:${esc(c.contact.email)}">${icon.mail}<span>${esc(c.contact.email)}</span></a>` : ''}
+        ${c.contact.instagramUrl ? `<a class="btn btn-ghost" href="${esc(c.contact.instagramUrl)}" target="_blank" rel="noopener">${icon.insta}<span>${esc(c.contact.instagramHandle || 'Instagram')}</span></a>` : ''}
+      </div>
+    </div>
+    <form class="form rv" id="contact-form" action="/api/contact" method="POST" novalidate>
+      <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
+      <div class="f2">
+        <div class="field"><label for="f-name">Nom</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"></div>
+        <div class="field"><label for="f-company">Entreprise</label><input id="f-company" name="company" autocomplete="organization" maxlength="160"></div>
+      </div>
+      <div class="field"><label for="f-email">Adresse e-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+      <div class="f2">
+        <div class="field"><label for="f-service">Type de prestation souhaitée</label><select id="f-service" name="service" required><option value="">Choisir</option>${opt(s.services)}</select></div>
+        <div class="field"><label for="f-budget">Budget approximatif</label><select id="f-budget" name="budget"><option value="">Choisir</option>${opt(s.budgets)}</select></div>
+      </div>
+      <div class="field"><label for="f-msg">Description du projet</label><textarea id="f-msg" name="message" rows="5" required maxlength="4000" placeholder="Votre activité, ce que vous aimeriez montrer, vos échéances…"></textarea></div>
+      <p class="f-legal">Vos informations servent uniquement à vous répondre. <a href="/mentions-legales/#donnees">En savoir plus</a>.</p>
+      <button class="btn btn-light btn-full" type="submit">Envoyer ma demande${icon.arrow}</button>
+      <p class="f-status" id="f-status" role="status" aria-live="polite" data-ok="${esc(s.success)}" data-err="${esc(s.error)}"></p>
+    </form>
+  </div>
+</section>`;
+};
+
+// ---------- Bandeau d'appel à l'action ----------
+export const ctaBand = (text, label = 'Discuter de votre projet') => `
+<section class="band cta-band" aria-label="Prendre contact">
+  <div class="wrap cta-in">
+    <p class="h3 rv">${esc(text)}</p>
+    <a class="btn btn-dark rv" href="#contact">${esc(label)}${icon.arrow}</a>
+  </div>
+</section>`;

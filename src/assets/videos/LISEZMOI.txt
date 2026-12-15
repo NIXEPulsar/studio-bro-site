@@ -1,0 +1,2 @@
+Déposez ici vos vidéos (.mp4, encodage H.264, idéalement moins de 15 Mo chacune)
+et référencez-les dans content.json, par exemple : "/assets/videos/restaurant-1.mp4".

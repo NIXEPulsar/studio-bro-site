@@ -1,0 +1,12 @@
+{
+  "name": "studio-bro-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site officiel de STUDIO BRO — site statique + Cloudflare Pages Functions",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,109 @@
+# STUDIO BRO — site officiel
+
+Site vitrine rapide et sans dépendance : des pages HTML générées à partir d'un seul fichier de contenu, plus une petite fonction Cloudflare qui envoie le formulaire de contact par e-mail.
+
+## Ce qu'il y a dans le dossier
+
+```
+content.json              ← TOUS les textes, liens, vidéos, photos et coordonnées
+build.mjs                 ← génère le site dans dist/ (et serveur local avec --serve)
+src/
+  components/             ← blocs du site (en-tête, accueil, services, réalisations…)
+  pages/                  ← pages : accueil, merci, mentions légales, 404
+  assets/css/style.css    ← styles (palette et typographie en haut du fichier)
+  assets/js/main.js       ← menu mobile, animations, lecteur vidéo, formulaire
+  assets/img/             ← favicon, image de partage (og.png), vos photos
+  assets/videos/          ← vos vidéos .mp4
+functions/api/contact.js  ← reçoit le formulaire et l'envoie par e-mail (Resend)
+public/_headers           ← en-têtes de sécurité et de cache pour Cloudflare
+```
+
+## Lancer le site sur votre ordinateur
+
+Il faut seulement [Node.js](https://nodejs.org) version 18 ou plus.
+
+```bash
+cd studio-bro
+npm run dev
+```
+
+Ouvrez http://localhost:8080. Le site se reconstruit à chaque modification de `content.json` ou de `src/` (rechargez la page). En local, le formulaire affiche le message reçu dans le terminal au lieu de l'envoyer.
+
+## Modifier le contenu
+
+Tout se fait dans `content.json`, sans toucher au code.
+
+- **Coordonnées** : `contact.email`, `contact.instagramUrl`, `contact.instagramHandle`.
+- **Adresse du site** : `site.url` (sert au référencement, au sitemap et aux aperçus de partage).
+- **Vidéo d'accueil** : déposez `accueil.mp4` dans `src/assets/videos/` puis mettez `"video": "/assets/videos/accueil.mp4"` dans `hero`. Laissez vide pour garder la composition graphique.
+- **Vos deux portraits** : déposez les photos dans `src/assets/img/` et renseignez `about.partners[].photo`, `name`, `role`, `bio`.
+- **Réalisations** : remplissez `work.projects`. Tant que la liste est vide, six emplacements « Réalisation à venir » s'affichent.
+
+```json
+"projects": [
+  {
+    "title": "Lancement de la carte d'hiver",
+    "client": "Nom du client",
+    "category": "Restaurant",
+    "video": "/assets/videos/restaurant-hiver.mp4",
+    "poster": "/assets/img/restaurant-hiver.jpg"
+  },
+  {
+    "title": "Reel d'ouverture",
+    "client": "Nom du client",
+    "category": "Bar",
+    "link": "https://www.instagram.com/reel/…",
+    "poster": "/assets/img/bar-ouverture.jpg"
+  }
+]
+```
+
+Avec `video`, la vidéo s'ouvre dans un lecteur sur le site. Avec `link`, la carte renvoie vers Instagram ou TikTok. Conseil : vidéos en H.264, moins de 15 Mo, et une image `poster` en .jpg de 900 × 1400 px environ.
+
+- **Mentions légales** : complétez la rubrique `legal` (raison sociale, SIRET, adresse, directeur de la publication).
+
+## Publier sur Cloudflare Pages
+
+### 1. Mettre le code sur GitHub
+
+Créez un dépôt (privé ou public) et envoyez-y ce dossier. Le dossier `dist/` est ignoré, Cloudflare le reconstruit.
+
+### 2. Créer le projet Cloudflare
+
+1. Sur [dash.cloudflare.com](https://dash.cloudflare.com) : **Workers & Pages → Create → Pages → Connect to Git**, puis choisissez le dépôt.
+2. Réglages de build :
+   - Framework preset : **None**
+   - Build command : `node build.mjs`
+   - Build output directory : `dist`
+   - Variable d'environnement `NODE_VERSION` = `20`
+3. **Save and Deploy**. Le site est en ligne sur `https://<nom-du-projet>.pages.dev`. Chaque envoi sur GitHub le republie automatiquement.
+
+Le dossier `functions/` est détecté tout seul : l'adresse `/api/contact` fonctionne sans autre réglage.
+
+### 3. Activer l'envoi du formulaire
+
+1. Créez un compte gratuit sur [resend.com](https://resend.com) et une clé API.
+2. Pour envoyer depuis votre propre domaine (recommandé), ajoutez et vérifiez le domaine dans Resend (quelques enregistrements DNS, faciles si le domaine est chez Cloudflare). Pour un premier test, l'expéditeur `onboarding@resend.dev` fonctionne, mais il n'envoie qu'à l'adresse de votre compte Resend.
+3. Dans Cloudflare : **votre projet Pages → Settings → Variables and Secrets**, en Production :
+   - `RESEND_API_KEY` (type **Secret**) : votre clé Resend
+   - `CONTACT_TO` : l'adresse qui reçoit les demandes, par exemple `contact@studiobro.fr` (plusieurs adresses séparées par des virgules)
+   - `CONTACT_FROM` : par exemple `Site STUDIO BRO <site@studiobro.fr>`
+4. Redéployez (**Deployments → Retry deployment**) pour que les variables soient prises en compte, puis envoyez-vous un message de test.
+
+Chaque demande arrive par e-mail avec toutes les informations, et « Répondre » répond directement au client.
+
+### 4. Nom de domaine
+
+**Custom domains → Set up a custom domain** dans le projet Pages, puis suivez les instructions. Pensez ensuite à mettre la bonne adresse dans `site.url` de `content.json`.
+
+### Tester la fonction en local (facultatif)
+
+```bash
+cp .dev.vars.example .dev.vars   # puis mettez votre vraie clé
+node build.mjs
+npx wrangler pages dev dist
+```
+
+## Référencement
+
+Déjà en place : titre et description, balises Open Graph pour les aperçus de partage, données structurées (schema.org), `sitemap.xml`, `robots.txt`, pages légères sans bibliothèque. Une fois en ligne, déclarez le site dans [Google Search Console](https://search.google.com/search-console) et envoyez l'adresse du sitemap.
