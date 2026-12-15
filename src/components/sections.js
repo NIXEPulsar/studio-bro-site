@@ -17,6 +17,7 @@ export const hero = (c) => {
     <div class="hero-text">
       <p class="hero-tag rv">${esc(h.tagline)}</p>
       <p class="hero-sub rv">${esc(h.subtitle)}</p>
+      ${c.site.region ? `<p class="hero-loc rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${esc(c.site.region)}</p>` : ''}
       <div class="hero-cta rv">
         <a class="btn btn-light" href="${esc(h.ctaPrimary.href)}">${esc(h.ctaPrimary.label)}${icon.arrow}</a>
         <a class="btn btn-ghost" href="${esc(h.ctaSecondary.href)}">${esc(h.ctaSecondary.label)}</a>
@@ -120,25 +121,33 @@ export const process = (c) => `
   </div>
 </section>`;
 
-// ---------- Offres ----------
-export const offers = (c) => `
+// ---------- Offres et tarifs ----------
+export const offers = (c) => {
+  const o = c.offers;
+  return `
 <section class="band light" id="offres" aria-labelledby="off-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="off-title" class="h2 rv">${esc(c.offers.title)}</h2>
-      <p class="lead rv">${esc(c.offers.note)}</p>
+      <h2 id="off-title" class="h2 rv">${esc(o.title)}</h2>
+      <p class="lead rv">${esc(o.intro)}</p>
     </div>
-    <div class="offers">
-      ${list(c.offers.items, (o) => `
-      <article class="offer rv${o.featured ? ' featured' : ''}">
-        <h3>${esc(o.title)}</h3>
-        <p>${esc(o.text)}</p>
-        <ul>${list(o.points, (p) => `<li>${icon.check}${esc(p)}</li>`)}</ul>
-        <a class="btn ${o.featured ? 'btn-light' : 'btn-dark'}" href="#contact" data-service="${esc(o.cta.service)}">${esc(o.cta.label)}${icon.arrow}</a>
+    <div class="packs">
+      ${list(o.packs, (p) => `
+      <article class="pack rv${p.featured ? ' featured' : ''}">
+        ${p.badge ? `<p class="badge">${esc(p.badge)}</p>` : ''}
+        <h3>${esc(p.name)}</h3>
+        <p class="price"><strong>${esc(p.price)}</strong><span>${esc(p.period)}</span></p>
+        <ul>${list(p.points, (x) => `<li>${icon.check}${esc(x)}</li>`)}</ul>
+        <a class="btn ${p.featured ? 'btn-light' : 'btn-dark'}" href="#contact" data-service="${esc(p.name)}">Choisir ce pack${icon.arrow}</a>
       </article>`)}
+    </div>
+    <div class="oneoff rv">
+      <div><h3>${esc(o.oneOff.title)}</h3><p>${esc(o.oneOff.text)}</p></div>
+      <a class="btn btn-ghost-d" href="#contact" data-service="${esc(o.oneOff.cta.service)}">${esc(o.oneOff.cta.label)}${icon.arrow}</a>
     </div>
   </div>
 </section>`;
+};
 
 // ---------- À propos ----------
 export const about = (c) => {
@@ -175,7 +184,7 @@ export const contact = (c) => {
     <div class="contact-intro">
       <h2 id="contact-title" class="h2 rv">${esc(s.title)}</h2>
       <p class="lead rv">${esc(s.text)}</p>
-      <p class="muted rv">${esc(c.contact.responseNote)}</p>
+      <p class="muted rv">${esc(c.contact.responseNote)}${c.site.areaNote ? ` ${esc(c.site.areaNote)}` : ''}</p>
       <div class="contact-btns rv">
         ${c.contact.email ? `<a class="btn btn-ghost" href="mailto:${esc(c.contact.email)}">${icon.mail}<span>${esc(c.contact.email)}</span></a>` : ''}
         ${c.contact.instagramUrl ? `<a class="btn btn-ghost" href="${esc(c.contact.instagramUrl)}" target="_blank" rel="noopener">${icon.insta}<span>${esc(c.contact.instagramHandle || 'Instagram')}</span></a>` : ''}

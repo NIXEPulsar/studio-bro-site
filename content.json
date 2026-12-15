@@ -3,10 +3,12 @@
     "name": "STUDIO BRO",
     "url": "https://studiobro.pages.dev",
     "lang": "fr",
-    "title": "STUDIO BRO — Studio vidéo et contenus pour les réseaux sociaux",
-    "description": "STUDIO BRO crée des vidéos courtes et des contenus professionnels pour restaurants, bars, hôtels, commerces, artisans et marques. Montage TikTok, Reels et Shorts, tournage et communication digitale.",
+    "title": "STUDIO BRO — Vidéos pour les réseaux sociaux à Ajaccio",
+    "description": "Studio vidéo à Ajaccio : STUDIO BRO crée des vidéos courtes pour les restaurants, bars, hôtels, commerces, artisans et marques d'Ajaccio et de sa région. Tournage, montage TikTok, Reels et Shorts, formules mensuelles dès 99 €.",
     "ogImage": "/assets/img/og.png",
-    "city": ""
+    "city": "Ajaccio",
+    "region": "Ajaccio et sa région",
+    "areaNote": "Basés à Ajaccio, nous intervenons à Ajaccio et dans sa région."
   },
 
   "contact": {
@@ -14,7 +16,7 @@
     "instagramUrl": "https://www.instagram.com/studiobro",
     "instagramHandle": "@studiobro",
     "phone": "",
-    "responseNote": "Nous vous répondons rapidement, en général sous 48 heures ouvrées."
+    "responseNote": "Nous vous répondons sous 48 heures maximum."
   },
 
   "nav": [
@@ -100,29 +102,23 @@
   },
 
   "offers": {
-    "title": "Deux façons de travailler ensemble",
-    "note": "Tarifs sur devis, selon le volume de vidéos et les besoins de tournage.",
-    "items": [
-      {
-        "title": "Prestation ponctuelle",
-        "text": "Pour un lancement, une nouvelle carte, un événement ou une saison.",
-        "points": ["Un projet défini et un devis clair", "Tournage et montage selon vos besoins", "Livraison dans les formats de chaque plateforme", "Idéal pour découvrir notre façon de travailler"],
-        "cta": { "label": "Demander un devis", "service": "Prestation ponctuelle" },
-        "featured": false
-      },
-      {
-        "title": "Collaboration mensuelle",
-        "text": "Pour une présence régulière et cohérente sur les réseaux, mois après mois.",
-        "points": ["Un volume de vidéos défini chaque mois", "Un planning de contenus construit ensemble", "Un interlocuteur dédié et réactif", "Des contenus qui évoluent avec votre activité"],
-        "cta": { "label": "Parler d'une collaboration", "service": "Collaboration mensuelle" },
-        "featured": true
-      }
-    ]
+    "title": "Nos formules mensuelles",
+    "intro": "Des vidéos chaque mois pour rester visible sur les réseaux, avec un prix clair.",
+    "packs": [
+      { "name": "Pack Starter", "price": "99 €", "period": "/mois", "points": ["4 vidéos courtes", "Montage et sous-titres", "Musique et effets"], "featured": false },
+      { "name": "Pack Business", "price": "179 €", "period": "/mois", "points": ["8 vidéos courtes", "Tournage sur place", "Montage professionnel", "Sous-titres et effets"], "featured": true, "badge": "Recommandé" },
+      { "name": "Pack Premium", "price": "299 €", "period": "/mois", "points": ["12 vidéos courtes", "Tournage sur place", "Montage avancé", "Publication sur TikTok et Instagram", "Calendrier de contenu"], "featured": false }
+    ],
+    "oneOff": {
+      "title": "Besoin d'une vidéo ponctuelle ?",
+      "text": "Lancement, nouvelle carte, événement ou saison : nous réalisons aussi des vidéos à l'unité, sur devis.",
+      "cta": { "label": "Demander un devis", "service": "Prestation ponctuelle" }
+    }
   },
 
   "about": {
     "title": "Un studio indépendant, fondé par deux associés.",
-    "text": "STUDIO BRO est né d'une conviction simple : les entreprises locales ont des histoires fortes à raconter, et la vidéo est aujourd'hui le meilleur moyen de les faire voir. Passionnés par la création visuelle, nous travaillons à deux, en direct avec vous, du premier échange à la dernière image.",
+    "text": "STUDIO BRO est né d'une conviction simple : les entreprises locales ont des histoires fortes à raconter, et la vidéo est aujourd'hui le meilleur moyen de les faire voir. Passionnés par la création visuelle, nous travaillons à deux depuis Ajaccio, en direct avec vous, du premier échange à la dernière image.",
     "values": [
       { "title": "Créativité", "text": "Des idées pensées pour votre lieu, jamais un modèle recopié." },
       { "title": "Qualité", "text": "Un soin du détail sur chaque plan, chaque coupe, chaque sous-titre." },
@@ -138,7 +134,7 @@
   "contactSection": {
     "title": "Parlons de votre projet.",
     "text": "Dites-nous qui vous êtes et ce que vous aimeriez montrer. Un premier échange ne vous engage à rien.",
-    "services": ["Montage vidéo", "Création de contenu", "Communication digitale", "Prestation ponctuelle", "Collaboration mensuelle", "Je ne sais pas encore"],
+    "services": ["Pack Starter", "Pack Business", "Pack Premium", "Prestation ponctuelle", "Montage vidéo", "Création de contenu", "Communication digitale", "Je ne sais pas encore"],
     "budgets": ["Moins de 500 €", "500 à 1 500 €", "1 500 à 3 000 €", "Plus de 3 000 €", "À définir ensemble"],
     "success": "Merci, votre message est bien parti. Nous revenons vers vous très vite.",
     "error": "L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous directement par e-mail."

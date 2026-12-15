@@ -15,7 +15,9 @@ export const head = (c, { title, description, path = '/', noindex = false } = {}
     url: c.site.url,
     email: c.contact.email || undefined,
     telephone: c.contact.phone || undefined,
-    areaServed: c.site.city || undefined,
+    areaServed: c.site.city ? { '@type': 'City', name: c.site.city } : undefined,
+    address: c.site.city ? { '@type': 'PostalAddress', addressLocality: c.site.city, addressRegion: 'Corse', addressCountry: 'FR' } : undefined,
+    priceRange: '€€',
     sameAs: c.contact.instagramUrl ? [c.contact.instagramUrl] : undefined,
     serviceType: c.services.items.map((s) => s.title)
   };
@@ -35,6 +37,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(og)}">
 <meta property="og:locale" content="fr_FR">
+${c.site.city ? `<meta name="geo.placename" content="${esc(c.site.city)}">\n<meta name="geo.region" content="FR-2A">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +74,7 @@ export const footer = (c, { home = true } = {}) => {
   <div class="wrap ft-top">
     <div>
       <a class="ft-logo" href="${home ? '#top' : '/'}" aria-label="${esc(c.site.name)}">${logoSvg()}</a>
-      <p class="ft-tag">${esc(c.hero.tagline)}</p>
+      <p class="ft-tag">${esc(c.hero.tagline)}</p>${c.site.region ? `<p class="ft-tag">${esc(c.site.region)}</p>` : ''}
     </div>
     <nav aria-label="Pied de page">
       <ul>${list(c.nav, (n) => `<li><a href="${base}${esc(n.href)}">${esc(n.label)}</a></li>`)}<li><a href="${base}#contact">Contact</a></li></ul>
