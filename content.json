@@ -10,7 +10,6 @@
     "region": "Ajaccio et sa région",
     "areaNote": "Basés à Ajaccio, nous intervenons à Ajaccio et dans sa région."
   },
-
   "contact": {
     "email": "studiobro.contact@gmail.com",
     "instagramUrl": "https://www.instagram.com/studio.bro.officiel/",
@@ -20,34 +19,60 @@
     "formEndpoint": "https://formsubmit.co/ajax/studiobro.contact@gmail.com",
     "responseNote": "Nous vous répondons sous 48 heures maximum."
   },
-
   "nav": [
-    { "label": "Services", "href": "#services" },
-    { "label": "Réalisations", "href": "#realisations" },
-    { "label": "Offres", "href": "#offres" },
-    { "label": "À propos", "href": "#apropos" }
+    {
+      "label": "Services",
+      "href": "#services"
+    },
+    {
+      "label": "Réalisations",
+      "href": "#realisations"
+    },
+    {
+      "label": "Offres",
+      "href": "#offres"
+    },
+    {
+      "label": "À propos",
+      "href": "#apropos"
+    }
   ],
-
   "hero": {
     "title": "STUDIO BRO",
     "tagline": "WE MAKE BRANDS STAND OUT.",
     "subtitle": "Nous créons des contenus vidéo qui donnent de la visibilité aux entreprises et font ressortir leur identité.",
-    "ctaPrimary": { "label": "Découvrir nos réalisations", "href": "#realisations" },
-    "ctaSecondary": { "label": "Discuter de votre projet", "href": "#contact" },
+    "ctaPrimary": {
+      "label": "Découvrir nos réalisations",
+      "href": "#realisations"
+    },
+    "ctaSecondary": {
+      "label": "Discuter de votre projet",
+      "href": "#contact"
+    },
     "video": "",
     "poster": ""
   },
-
   "benefits": {
     "title": "Une image à la hauteur de ce que vous faites.",
     "items": [
-      { "title": "Une meilleure image de marque", "text": "Des images soignées qui donnent confiance avant même la première visite." },
-      { "title": "Des contenus professionnels", "text": "Tournage, montage, sous-titres et étalonnage : chaque vidéo est finie avec soin." },
-      { "title": "Une présence plus forte sur les réseaux", "text": "Des formats courts pensés pour TikTok, Reels et Shorts, publiés avec régularité." },
-      { "title": "Une communication plus attractive", "text": "Des vidéos qui donnent envie de réserver, de pousser la porte ou de commander." }
+      {
+        "title": "Une meilleure image de marque",
+        "text": "Des images soignées qui donnent confiance avant même la première visite."
+      },
+      {
+        "title": "Des contenus professionnels",
+        "text": "Tournage, montage, sous-titres et étalonnage : chaque vidéo est finie avec soin."
+      },
+      {
+        "title": "Une présence plus forte sur les réseaux",
+        "text": "Des formats courts pensés pour TikTok, Reels et Shorts, publiés avec régularité."
+      },
+      {
+        "title": "Une communication plus attractive",
+        "text": "Des vidéos qui donnent envie de réserver, de pousser la porte ou de commander."
+      }
     ]
   },
-
   "sectors": {
     "title": "Pour les lieux et les marques qui ont quelque chose à montrer.",
     "items": [
@@ -59,7 +84,6 @@
       "Marques et entrepreneurs"
     ]
   },
-
   "services": {
     "title": "Nos services",
     "intro": "Du tournage à la publication, nous prenons en charge tout ce qui fait une bonne vidéo.",
@@ -68,80 +92,183 @@
         "id": "montage",
         "title": "Montage vidéo",
         "text": "Vos images deviennent des vidéos courtes, rythmées et prêtes à publier.",
-        "points": ["Montage de vidéos courtes", "TikTok, Instagram Reels et YouTube Shorts", "Montage dynamique et professionnel", "Sous-titres et animations", "Étalonnage et transitions"]
+        "points": [
+          "Montage de vidéos courtes",
+          "TikTok, Instagram Reels et YouTube Shorts",
+          "Montage dynamique et professionnel",
+          "Sous-titres et animations",
+          "Étalonnage et transitions"
+        ]
       },
       {
         "id": "creation",
         "title": "Création de contenu",
         "text": "Nous venons filmer votre lieu, vos produits et les personnes qui les font vivre.",
-        "points": ["Vidéos promotionnelles", "Présentation de produits et services", "Vidéos de restaurants et établissements", "Contenus publicitaires", "Mise en valeur des entreprises"]
+        "points": [
+          "Vidéos promotionnelles",
+          "Présentation de produits et services",
+          "Vidéos de restaurants et établissements",
+          "Contenus publicitaires",
+          "Mise en valeur des entreprises"
+        ]
       },
       {
         "id": "digital",
         "title": "Communication digitale",
         "text": "Un accompagnement dans la durée pour exister vraiment sur les réseaux.",
-        "points": ["Création de contenus pour les réseaux sociaux", "Accompagnement de la présence digitale", "Vidéos adaptées à chaque plateforme"]
+        "points": [
+          "Création de contenus pour les réseaux sociaux",
+          "Accompagnement de la présence digitale",
+          "Vidéos adaptées à chaque plateforme"
+        ]
       }
     ]
   },
-
   "work": {
     "title": "Nos réalisations",
     "intro": "Une sélection de vidéos réalisées pour nos clients.",
     "placeholderLabel": "Réalisation à venir",
-    "placeholders": ["Restaurant", "Bar", "Hôtel", "Boutique", "Artisan", "Marque"],
+    "placeholders": [
+      "Restaurant",
+      "Bar",
+      "Hôtel",
+      "Boutique",
+      "Artisan",
+      "Marque"
+    ],
     "projects": []
   },
-
   "process": {
     "title": "Comment on travaille",
     "steps": [
-      { "title": "On fait connaissance", "text": "Un premier échange pour comprendre votre activité, vos clients et vos objectifs." },
-      { "title": "On prépare", "text": "Idées de vidéos, plan de tournage et calendrier adaptés à votre rythme." },
-      { "title": "On filme et on monte", "text": "Tournage sur place, puis montage, sous-titres et étalonnage." },
-      { "title": "Vous publiez", "text": "Des vidéos livrées au bon format pour chaque plateforme, prêtes à poster." }
+      {
+        "title": "On fait connaissance",
+        "text": "Un premier échange pour comprendre votre activité, vos clients et vos objectifs."
+      },
+      {
+        "title": "On prépare",
+        "text": "Idées de vidéos, plan de tournage et calendrier adaptés à votre rythme."
+      },
+      {
+        "title": "On filme et on monte",
+        "text": "Tournage sur place, puis montage, sous-titres et étalonnage."
+      },
+      {
+        "title": "Vous publiez",
+        "text": "Des vidéos livrées au bon format pour chaque plateforme, prêtes à poster."
+      }
     ]
   },
-
   "offers": {
     "title": "Nos formules mensuelles",
     "intro": "Des vidéos chaque mois pour rester visible sur les réseaux, avec un prix clair.",
     "packs": [
-      { "name": "Pack Starter", "price": "99 €", "period": "/mois TTC", "points": ["4 vidéos courtes", "Montage et sous-titres", "Musique et effets"], "featured": false },
-      { "name": "Pack Business", "price": "179 €", "period": "/mois TTC", "points": ["8 vidéos courtes", "Tournage sur place", "Montage professionnel", "Sous-titres et effets"], "featured": true, "badge": "Recommandé" },
-      { "name": "Pack Premium", "price": "299 €", "period": "/mois TTC", "points": ["12 vidéos courtes", "Tournage sur place", "Montage avancé", "Publication sur TikTok et Instagram", "Calendrier de contenu"], "featured": false }
+      {
+        "name": "Pack Starter",
+        "price": "99 €",
+        "period": "/mois TTC",
+        "points": [
+          "4 vidéos courtes",
+          "Montage et sous-titres",
+          "Musique et effets"
+        ],
+        "featured": false
+      },
+      {
+        "name": "Pack Business",
+        "price": "179 €",
+        "period": "/mois TTC",
+        "points": [
+          "8 vidéos courtes",
+          "Tournage sur place",
+          "Montage professionnel",
+          "Sous-titres et effets"
+        ],
+        "featured": true,
+        "badge": "Recommandé"
+      },
+      {
+        "name": "Pack Premium",
+        "price": "299 €",
+        "period": "/mois TTC",
+        "points": [
+          "12 vidéos courtes",
+          "Tournage sur place",
+          "Montage avancé",
+          "Publication sur TikTok et Instagram",
+          "Calendrier de contenu"
+        ],
+        "featured": false
+      }
     ],
     "oneOff": {
       "title": "Besoin d'une vidéo ponctuelle ?",
       "text": "Lancement, nouvelle carte, événement ou saison : nous réalisons aussi des vidéos à l'unité, sur devis.",
-      "cta": { "label": "Demander un devis", "service": "Prestation ponctuelle" }
+      "cta": {
+        "label": "Demander un devis",
+        "service": "Prestation ponctuelle"
+      }
     }
   },
-
   "about": {
     "title": "Un studio indépendant, fondé par deux associés.",
     "text": "STUDIO BRO est né d'une conviction simple : les entreprises locales ont des histoires fortes à raconter, et la vidéo est aujourd'hui le meilleur moyen de les faire voir. Passionnés par la création visuelle, nous travaillons à deux depuis Ajaccio, en direct avec vous, du premier échange à la dernière image.",
     "values": [
-      { "title": "Créativité", "text": "Des idées pensées pour votre lieu, jamais un modèle recopié." },
-      { "title": "Qualité", "text": "Un soin du détail sur chaque plan, chaque coupe, chaque sous-titre." },
-      { "title": "Réactivité", "text": "Des délais tenus et des réponses rapides quand vous en avez besoin." },
-      { "title": "Accompagnement personnalisé", "text": "Deux interlocuteurs qui connaissent votre activité et la suivent." }
+      {
+        "title": "Créativité",
+        "text": "Des idées pensées pour votre lieu, jamais un modèle recopié."
+      },
+      {
+        "title": "Qualité",
+        "text": "Un soin du détail sur chaque plan, chaque coupe, chaque sous-titre."
+      },
+      {
+        "title": "Réactivité",
+        "text": "Des délais tenus et des réponses rapides quand vous en avez besoin."
+      },
+      {
+        "title": "Accompagnement personnalisé",
+        "text": "Deux interlocuteurs qui connaissent votre activité et la suivent."
+      }
     ],
     "partners": [
-      { "name": "Antonino Doro", "role": "Cofondateur", "bio": "Présentation à compléter : parcours, spécialité, ce qui vous anime dans la vidéo.", "photo": "" },
-      { "name": "Antony Soares", "role": "Cofondateur", "bio": "Présentation à compléter : parcours, spécialité, ce qui vous anime dans la vidéo.", "photo": "" }
+      {
+        "name": "Antonino Doro",
+        "role": "Cofondateur, tournage et réalisation",
+        "bio": "Antonino est derrière la caméra. Il repère les lieux, imagine les plans et filme ce qui fait l'âme de chaque établissement : le geste du chef, la lumière d'une terrasse, l'ambiance d'un comptoir. Son objectif : que chaque vidéo donne envie de pousser la porte.",
+        "photo": ""
+      },
+      {
+        "name": "Antony Soares",
+        "role": "Cofondateur, montage et relation client",
+        "bio": "Antony donne du rythme aux images. Montage, sous-titres, étalonnage : il transforme chaque tournage en vidéos courtes pensées pour TikTok, Reels et Shorts. C'est aussi votre interlocuteur au quotidien, du premier appel au planning de publication.",
+        "photo": ""
+      }
     ]
   },
-
   "contactSection": {
     "title": "Parlons de votre projet.",
     "text": "Dites-nous qui vous êtes et ce que vous aimeriez montrer. Un premier échange ne vous engage à rien.",
-    "services": ["Pack Starter", "Pack Business", "Pack Premium", "Prestation ponctuelle", "Montage vidéo", "Création de contenu", "Communication digitale", "Je ne sais pas encore"],
-    "budgets": ["Moins de 500 €", "500 à 1 500 €", "1 500 à 3 000 €", "Plus de 3 000 €", "À définir ensemble"],
+    "services": [
+      "Pack Starter",
+      "Pack Business",
+      "Pack Premium",
+      "Prestation ponctuelle",
+      "Montage vidéo",
+      "Création de contenu",
+      "Communication digitale",
+      "Je ne sais pas encore"
+    ],
+    "budgets": [
+      "Moins de 500 €",
+      "500 à 1 500 €",
+      "1 500 à 3 000 €",
+      "Plus de 3 000 €",
+      "À définir ensemble"
+    ],
     "success": "Merci, votre message est bien parti. Nous revenons vers vous très vite.",
     "error": "L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous directement par e-mail."
   },
-
   "legal": {
     "company": "",
     "status": "",
