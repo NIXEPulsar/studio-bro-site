@@ -10,6 +10,7 @@ export const hero = (c) => {
   return `
 <section class="hero${h.video ? ' has-video' : ''}" aria-labelledby="hero-title">
   ${media}
+  <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="vf-tc">00:00:12:08</span></div>
   <div class="hero-in">
     <h1 id="hero-title" class="hero-title rv">${esc(h.title)}</h1>
     <div class="hero-text">

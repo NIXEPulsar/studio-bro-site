@@ -296,3 +296,45 @@ button, input, select, textarea { font: inherit; color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .rv { opacity: 1; transform: none; }
 }
+
+/* ---------- Ambiance des fonds : grain de pellicule, lumière de studio, repères de cadrage ---------- */
+:root {
+  --grain-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --cols-d: repeating-linear-gradient(90deg, rgba(243, 241, 236, .045) 0 1px, transparent 1px calc(100% / 6));
+  --cols-l: repeating-linear-gradient(90deg, rgba(11, 11, 12, .05) 0 1px, transparent 1px calc(100% / 6));
+}
+.hero, .band, .ft { position: relative; isolation: isolate; }
+.hero::before, .dark::before, .anth::before, .ft::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain-l); opacity: .07; }
+.light::before, .sectors::before, .cta-band::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain-d); opacity: .06; }
+
+/* Accueil : projecteur doux, colonnes de repère et coins de viseur */
+.hero { background:
+  radial-gradient(55% 60% at 78% 42%, rgba(243, 241, 236, .11), transparent 70%),
+  radial-gradient(40% 50% at 8% 100%, rgba(243, 241, 236, .05), transparent 70%),
+  var(--black); }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--cols-d); -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent); }
+.vf { position: absolute; inset: 88px max(2.5vw, 12px) 24px; pointer-events: none; z-index: 0; }
+.vf i { position: absolute; width: 28px; height: 28px; border: 0 solid rgba(243, 241, 236, .35); }
+.vf i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.vf i:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.vf i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.vf i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+.vf-tc { position: absolute; right: 40px; bottom: 6px; font-size: 13px; color: rgba(243, 241, 236, .45); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+.vf-tc::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--off); animation: blink 2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+/* Sections claires : colonnes éditoriales très légères */
+.light { background-image: var(--cols-l); background-color: var(--off); }
+.sectors { background-image: var(--cols-l); }
+
+/* Réalisations et méthode : lumière venant du haut */
+#realisations { background: radial-gradient(70% 45% at 50% 0%, rgba(243, 241, 236, .08), transparent 70%), var(--black); }
+.anth { background: linear-gradient(180deg, #232326, #161618); }
+
+/* Contact : grand logo en filigrane */
+.contact { overflow: hidden; }
+.contact::after { content: 'STUDIO BRO'; position: absolute; z-index: -1; left: 50%; bottom: -.18em; transform: translateX(-50%); font: 700 clamp(90px, 21vw, 340px)/1 var(--display); letter-spacing: -.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(243, 241, 236, .09); pointer-events: none; }
+.contact .wrap { padding-bottom: clamp(40px, 9vw, 140px); }
+
+@media (max-width: 600px) { .vf { display: none; } }
