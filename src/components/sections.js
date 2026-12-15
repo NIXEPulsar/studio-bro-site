@@ -178,7 +178,14 @@ const opt = (arr) => list(arr, (o) => `<option value="${esc(o)}">${esc(o)}</opti
 
 export const contact = (c) => {
   const s = c.contactSection;
-  const fs = c.contact.formEndpoint; // FormSubmit (aucun compte à créer) ; vide = fonction /api/contact (Resend)
+  // Envoi du formulaire, par ordre de priorité :
+  // 1. Web3Forms si contact.web3formsKey est rempli ; 2. FormSubmit si contact.formEndpoint ; 3. sinon /api/contact (Resend).
+  const w3 = c.contact.web3formsKey;
+  const fs = c.contact.formEndpoint;
+  const endpoint = w3 ? 'https://api.web3forms.com/submit' : fs || '';
+  const action = w3 ? endpoint : fs ? fs.replace('/ajax/', '/') : '/api/contact';
+  const subject = `Nouvelle demande depuis le site ${esc(c.site.name)}`;
+  const merci = `${esc(c.site.url.replace(/\/$/, ''))}/merci/`;
   return `
 <section class="band dark contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
@@ -191,9 +198,10 @@ export const contact = (c) => {
         ${c.contact.instagramUrl ? `<a class="btn btn-ghost" href="${esc(c.contact.instagramUrl)}" target="_blank" rel="noopener">${icon.insta}<span>${esc(c.contact.instagramHandle || 'Instagram')}</span></a>` : ''}
       </div>
     </div>
-    <form class="form rv" id="contact-form" action="${fs ? esc(fs.replace('/ajax/', '/')) : '/api/contact'}" method="POST" novalidate${fs ? ` data-endpoint="${esc(fs)}"` : ''}>
-      <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" name="_honey" tabindex="-1" autocomplete="off"></div>
-      ${fs ? `<input type="hidden" name="_subject" value="Nouvelle demande depuis le site ${esc(c.site.name)}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="${esc(c.site.url.replace(/\/$/, ''))}/merci/">` : ''}
+    <form class="form rv" id="contact-form" action="${esc(action)}" method="POST" novalidate${endpoint ? ` data-endpoint="${esc(endpoint)}"` : ''}>
+      <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" name="${w3 ? 'botcheck' : '_honey'}" tabindex="-1" autocomplete="off"></div>
+      ${w3 ? `<input type="hidden" name="access_key" value="${esc(w3)}"><input type="hidden" name="subject" value="${subject}"><input type="hidden" name="from_name" value="Site ${esc(c.site.name)}"><input type="hidden" name="redirect" value="${merci}">` : ''}
+      ${!w3 && fs ? `<input type="hidden" name="_subject" value="${subject}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="${merci}">` : ''}
       <div class="f2">
         <div class="field"><label for="f-name">Nom</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"></div>
         <div class="field"><label for="f-company">Entreprise</label><input id="f-company" name="company" autocomplete="organization" maxlength="160"></div>

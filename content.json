@@ -16,6 +16,7 @@
     "instagramUrl": "https://www.instagram.com/studio.bro.officiel/",
     "instagramHandle": "@studio.bro.officiel",
     "phone": "",
+    "web3formsKey": "",
     "formEndpoint": "https://formsubmit.co/ajax/studiobro.contact@gmail.com",
     "responseNote": "Nous vous répondons sous 48 heures maximum."
   },
