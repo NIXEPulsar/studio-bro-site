@@ -62,7 +62,17 @@ Avec `video`, la vidéo s'ouvre dans un lecteur sur le site. Avec `link`, la car
 
 - **Mentions légales** : complétez la rubrique `legal` (raison sociale, SIRET, adresse, directeur de la publication).
 
-## Publier sur Cloudflare Pages
+## Publier sur Cloudflare Workers (configuration actuelle)
+
+Le projet Cloudflare `studio-bro-site` est un **Worker** relié au dépôt GitHub :
+- Build command : `npm run build`
+- Deploy command : `npx wrangler deploy`
+
+`wrangler.jsonc` sert le dossier `dist/` et `worker.js` répond au formulaire sur `/api/contact`. Chaque envoi sur la branche `main` republie le site.
+
+Pour activer le formulaire : **Worker → Settings → Variables and Secrets**, ajoutez `RESEND_API_KEY` (Secret), `CONTACT_TO` et `CONTACT_FROM` (voir l'étape 3 plus bas, identique).
+
+## Alternative : Cloudflare Pages
 
 ### 1. Mettre le code sur GitHub
 
