@@ -126,7 +126,7 @@
   },
   "work": {
     "title": "Nos réalisations",
-    "intro": "Une sélection de vidéos réalisées pour nos clients.",
+    "intro": "Des vidéos réalisées pour des commerces d'Ajaccio.",
     "placeholderLabel": "Réalisation à venir",
     "placeholders": [
       "Restaurant",
@@ -136,7 +136,15 @@
       "Artisan",
       "Marque"
     ],
-    "projects": []
+    "projects": [
+      {
+        "title": "Vidéo promotionnelle",
+        "client": "La Coupe d'Or, Ajaccio",
+        "category": "Barbier",
+        "video": "/assets/videos/la-coupe-dor.mp4",
+        "poster": "/assets/img/la-coupe-dor.jpg"
+      }
+    ]
   },
   "process": {
     "title": "Comment on travaille",

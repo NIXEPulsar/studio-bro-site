@@ -86,9 +86,10 @@ const projectCard = (p) => {
 
 export const work = (c) => {
   const w = c.work;
-  const items = w.projects.length
-    ? list(w.projects, projectCard)
-    : list(w.placeholders, (cat) => `
+  // Les vraies réalisations d'abord, puis des emplacements « à venir » pour compléter la ligne de 3 (6 si aucune réalisation).
+  const free = w.placeholders.filter((cat) => !w.projects.some((p) => p.category === cat));
+  const fill = w.projects.length ? (3 - (w.projects.length % 3)) % 3 : 6;
+  const items = list(w.projects, projectCard) + list(free.slice(0, fill), (cat) => `
       <li class="w-item rv"><div class="w-card w-empty"><span class="w-frame" aria-hidden="true"></span><span class="w-meta"><span class="w-cat">${esc(cat)}</span><span class="w-title">${esc(w.placeholderLabel)}</span></span></div></li>`);
   return `
 <section class="band dark" id="realisations" aria-labelledby="work-title">
