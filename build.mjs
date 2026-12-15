@@ -6,6 +6,7 @@
 import { readFile, writeFile, mkdir, cp, rm, stat } from 'node:fs/promises';
 import { watch } from 'node:fs';
 import { createServer } from 'node:http';
+import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -76,7 +77,8 @@ if (process.argv.includes('--serve')) {
   }).listen(port, () => console.log(`→ http://localhost:${port}`));
 
   let timer;
-  const rebuild = () => { clearTimeout(timer); timer = setTimeout(() => build().catch((e) => console.error(e)), 120); };
+  // Reconstruction dans un processus neuf, pour relire tous les composants modifiés
+  const rebuild = () => { clearTimeout(timer); timer = setTimeout(() => execFile(process.execPath, [fileURLToPath(import.meta.url)], (err, out, errOut) => console.log(err ? errOut : out.trim())), 150); };
   watch(src, { recursive: true }, rebuild);
   watch(path.join(root, 'content.json'), rebuild);
 }

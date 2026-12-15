@@ -1,5 +1,6 @@
 import { esc, list, icon } from '../lib/html.js';
 import { heroVisual } from './hero-visual.js';
+import { logoSvg } from './logo.js';
 
 // ---------- Accueil ----------
 export const hero = (c) => {
@@ -12,7 +13,7 @@ export const hero = (c) => {
   ${media}
   <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="vf-tc">00:00:12:08</span></div>
   <div class="hero-in">
-    <h1 id="hero-title" class="hero-title rv">${esc(h.title)}</h1>
+    <h1 id="hero-title" class="hero-title rv"><span class="sr">${esc(h.title)}</span>${logoSvg('hero-logo')}</h1>
     <div class="hero-text">
       <p class="hero-tag rv">${esc(h.tagline)}</p>
       <p class="hero-sub rv">${esc(h.subtitle)}</p>

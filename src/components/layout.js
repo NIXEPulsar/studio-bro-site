@@ -1,4 +1,5 @@
 import { esc, list, icon } from '../lib/html.js';
+import { logoSvg } from './logo.js';
 
 // <head> commun : SEO, Open Graph, polices, styles.
 export const head = (c, { title, description, path = '/', noindex = false } = {}) => {
@@ -52,7 +53,7 @@ export const header = (c, { home = true } = {}) => {
   return `
 <header class="hd" id="top">
   <div class="hd-in">
-    <a class="logo" href="${home ? '#top' : '/'}" aria-label="${esc(c.site.name)}, accueil">${esc(c.site.name)}</a>
+    <a class="logo" href="${home ? '#top' : '/'}" aria-label="${esc(c.site.name)}, accueil">${logoSvg('logo-svg')}</a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <ul>${list(c.nav, (n) => `<li><a href="${base}${esc(n.href)}">${esc(n.label)}</a></li>`)}</ul>
       <a class="btn btn-light btn-sm" href="${base}#contact">Nous contacter</a>
@@ -69,7 +70,7 @@ export const footer = (c, { home = true } = {}) => {
 <footer class="ft">
   <div class="wrap ft-top">
     <div>
-      <img class="ft-logo" src="/assets/img/logo-empile-blanc.svg" alt="${esc(c.site.name)}" width="188" height="112">
+      <a class="ft-logo" href="${home ? '#top' : '/'}" aria-label="${esc(c.site.name)}">${logoSvg()}</a>
       <p class="ft-tag">${esc(c.hero.tagline)}</p>
     </div>
     <nav aria-label="Pied de page">
