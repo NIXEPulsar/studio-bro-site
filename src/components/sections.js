@@ -178,6 +178,7 @@ const opt = (arr) => list(arr, (o) => `<option value="${esc(o)}">${esc(o)}</opti
 
 export const contact = (c) => {
   const s = c.contactSection;
+  const fs = c.contact.formEndpoint; // FormSubmit (aucun compte à créer) ; vide = fonction /api/contact (Resend)
   return `
 <section class="band dark contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
@@ -190,8 +191,9 @@ export const contact = (c) => {
         ${c.contact.instagramUrl ? `<a class="btn btn-ghost" href="${esc(c.contact.instagramUrl)}" target="_blank" rel="noopener">${icon.insta}<span>${esc(c.contact.instagramHandle || 'Instagram')}</span></a>` : ''}
       </div>
     </div>
-    <form class="form rv" id="contact-form" action="/api/contact" method="POST" novalidate>
-      <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
+    <form class="form rv" id="contact-form" action="${fs ? esc(fs.replace('/ajax/', '/')) : '/api/contact'}" method="POST" novalidate${fs ? ` data-endpoint="${esc(fs)}"` : ''}>
+      <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" name="_honey" tabindex="-1" autocomplete="off"></div>
+      ${fs ? `<input type="hidden" name="_subject" value="Nouvelle demande depuis le site ${esc(c.site.name)}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="${esc(c.site.url.replace(/\/$/, ''))}/merci/">` : ''}
       <div class="f2">
         <div class="field"><label for="f-name">Nom</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"></div>
         <div class="field"><label for="f-company">Entreprise</label><input id="f-company" name="company" autocomplete="organization" maxlength="160"></div>

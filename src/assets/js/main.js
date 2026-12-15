@@ -105,13 +105,15 @@
     status.className = 'f-status';
     status.textContent = 'Envoi en cours…';
     try {
-      const res = await fetch(form.action, {
+      const endpoint = form.dataset.endpoint || form.action;
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(form)
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || res.status);
+      const ok = res.ok && (data.ok === true || data.success === true || data.success === 'true');
+      if (!ok) throw new Error(data.error || data.message || res.status);
       form.reset();
       status.className = 'f-status ok';
       status.textContent = status.dataset.ok;

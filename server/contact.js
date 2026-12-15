@@ -24,7 +24,7 @@ export async function onRequestPost({ request, env }) {
   try { form = await request.formData(); } catch { return reply(false, 400, 'bad_request'); }
 
   // Piège à robots : ce champ est invisible pour les humains
-  if ((form.get('site') || '').toString().trim()) return reply(true);
+  if ((form.get('_honey') || form.get('site') || '').toString().trim()) return reply(true);
 
   const d = {};
   for (const [k, max] of Object.entries(LIMITS)) d[k] = (form.get(k) || '').toString().trim().slice(0, max);

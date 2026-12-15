@@ -64,6 +64,14 @@ Avec `video`, la vidéo s'ouvre dans un lecteur sur le site. Avec `link`, la car
 
 - **Mentions légales** : complétez la rubrique `legal` (raison sociale, SIRET, adresse, directeur de la publication).
 
+## Formulaire de contact (configuration actuelle : FormSubmit)
+
+Le formulaire envoie les demandes à l'adresse de `contact.formEndpoint` dans `content.json` via [FormSubmit](https://formsubmit.co), sans compte ni clé.
+
+**À faire une seule fois :** après le tout premier envoi depuis le site en ligne, FormSubmit envoie un e-mail « Activate Form » à studiobro.contact@gmail.com (regardez aussi dans les spams). Cliquez sur le bouton d'activation : toutes les demandes suivantes arrivent directement dans la boîte mail.
+
+Pour passer plus tard à Resend (expéditeur à votre nom de domaine), videz `formEndpoint` (`""`) et suivez l'étape « Activer l'envoi du formulaire » plus bas.
+
 ## Publier sur Cloudflare Workers (configuration actuelle)
 
 Le projet Cloudflare `studio-bro-site` est un **Worker** relié au dépôt GitHub :
