@@ -64,69 +64,85 @@
     if (opt) service.value = opt.value;
   }));
 
-  // Formulaire de contact
-  if (!form) return;
-  const status = $('#f-status');
-  const done = $('#f-done');
-  $('#f-again')?.addEventListener('click', () => { form.classList.remove('done'); done.hidden = true; $('#f-name')?.focus(); });
+  // Formulaires (contact et avis) : validation, envoi, confirmation
   const msgs = {
     name: 'Indiquez votre nom.',
     email: 'Indiquez une adresse e-mail valide.',
     service: 'Choisissez un type de prestation.',
-    message: 'Décrivez votre projet en quelques mots.'
+    message: 'Écrivez quelques mots.',
+    business: 'Indiquez le nom de votre commerce.',
+    publication: 'Cochez cette case pour que l’avis puisse être publié.'
   };
   const showError = (field, text) => {
     field.setAttribute('aria-invalid', 'true');
-    let err = field.parentElement.querySelector('.err');
+    const box = field.closest('.field, .check') || field.parentElement;
+    let err = box.querySelector('.err');
     if (!err) {
       err = document.createElement('span');
       err.className = 'err';
       err.id = `${field.id}-err`;
-      field.parentElement.appendChild(err);
+      box.appendChild(err);
       field.setAttribute('aria-describedby', err.id);
     }
     err.textContent = text;
   };
   const clearError = (field) => {
     field.removeAttribute('aria-invalid');
-    field.parentElement.querySelector('.err')?.remove();
+    (field.closest('.field, .check') || field.parentElement).querySelector('.err')?.remove();
     field.removeAttribute('aria-describedby');
   };
-  $$('input, select, textarea', form).forEach((f) => f.addEventListener('input', () => clearError(f)));
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    let first = null;
-    $$('[required]', form).forEach((f) => {
-      clearError(f);
-      if (!f.checkValidity() || !f.value.trim()) { showError(f, msgs[f.name] || 'Champ requis.'); first ||= f; }
-    });
-    if (first) { first.focus(); return; }
-
-    form.classList.add('sending');
-    status.className = 'f-status';
-    status.textContent = 'Envoi en cours…';
-    try {
-      const endpoint = form.dataset.endpoint || form.action;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form)
+  const setupForm = (f) => {
+    const status = $('.f-status', f);
+    const done = $('.f-done', f);
+    $('.f-again', f)?.addEventListener('click', () => { f.classList.remove('done'); done.hidden = true; $('input:not([type=hidden]):not([tabindex="-1"])', f)?.focus(); });
+    $$('input, select, textarea', f).forEach((x) => x.addEventListener('input', () => clearError(x)));
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let first = null;
+      $$('[required]', f).forEach((x) => {
+        clearError(x);
+        const bad = x.type === 'checkbox' ? !x.checked : !x.checkValidity() || !x.value.trim();
+        if (bad) { showError(x, msgs[x.name] || 'Champ requis.'); first ||= x; }
       });
-      const data = await res.json().catch(() => ({}));
-      const ok = res.ok && (data.ok === true || data.success === true || data.success === 'true');
-      if (!ok) throw new Error(data.error || data.message || res.status);
-      form.reset();
-      status.textContent = '';
-      form.classList.add('done');
-      done.hidden = false;
-      done.focus({ preventScroll: true });
-      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } catch {
-      status.className = 'f-status err-msg';
-      status.textContent = status.dataset.err;
-    } finally {
-      form.classList.remove('sending');
-    }
-  });
+      if (first) { first.focus(); return; }
+      f.classList.add('sending');
+      status.className = 'f-status';
+      status.textContent = 'Envoi en cours…';
+      try {
+        const res = await fetch(f.dataset.endpoint || f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+        const data = await res.json().catch(() => ({}));
+        const ok = res.ok && (data.ok === true || data.success === true || data.success === 'true');
+        if (!ok) throw new Error(data.error || data.message || res.status);
+        f.reset();
+        status.textContent = '';
+        f.classList.add('done');
+        done.hidden = false;
+        done.focus({ preventScroll: true });
+        if (!f.closest('dialog')) done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch {
+        status.className = 'f-status err-msg';
+        status.textContent = status.dataset.err;
+      } finally {
+        f.classList.remove('sending');
+      }
+    });
+  };
+  if (form) setupForm(form);
+
+  // Fenêtre « Laisser un avis »
+  const modal = $('#review-modal');
+  const rForm = $('#review-form');
+  if (modal && rForm) {
+    setupForm(rForm);
+    const close = () => modal.close();
+    $('#open-review')?.addEventListener('click', () => {
+      if (typeof modal.showModal !== 'function') return;
+      rForm.classList.remove('done'); $('.f-done', rForm).hidden = true;
+      modal.showModal();
+      $('#r-name')?.focus();
+    });
+    $('.modal-x', modal)?.addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  }
 })();

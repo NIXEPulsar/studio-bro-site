@@ -146,6 +146,19 @@
       }
     ]
   },
+  "reviews": {
+    "title": "Ce que disent nos clients",
+    "items": [],
+    "_exemple": {
+      "name": "Prénom",
+      "business": "Nom du commerce, Ajaccio",
+      "rating": 5,
+      "text": "Le texte de l'avis, tel que le client l'a écrit."
+    },
+    "askTitle": "Vous avez travaillé avec nous ?",
+    "askText": "Votre avis aide d'autres commerçants à nous faire confiance. Il sera publié sur le site après relecture.",
+    "askButton": "Laisser un avis"
+  },
   "process": {
     "title": "Comment on travaille",
     "steps": [

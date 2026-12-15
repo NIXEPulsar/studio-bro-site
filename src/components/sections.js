@@ -111,6 +111,62 @@ export const work = (c) => {
 </section>`;
 };
 
+// ---------- Avis clients ----------
+const stars = (n = 5) => {
+  const r = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+  return `<span class="stars" role="img" aria-label="${r} sur 5">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'.repeat(5).split('<svg').map((x, i) => (i === 0 ? x : `<svg class="${i <= r ? 'on' : ''}"${x}`)).join('')}</span>`;
+};
+
+export const reviews = (c) => {
+  const r = c.reviews;
+  if (!r) return '';
+  const w3 = c.contact.web3formsKey;
+  const cards = r.items.length ? `
+    <h2 id="rev-title" class="h2 rv">${esc(r.title)}</h2>
+    <ul class="revs">${list(r.items, (a) => `
+      <li class="rev rv">
+        ${a.rating ? stars(a.rating) : ''}
+        <blockquote>« ${esc(a.text)} »</blockquote>
+        <p class="rev-who"><strong>${esc(a.name)}</strong>${a.business ? `<span>${esc(a.business)}</span>` : ''}</p>
+      </li>`)}
+    </ul>` : '';
+  return `
+<section class="band dark reviews" id="avis" aria-label="${esc(r.title)}">
+  <div class="wrap">
+    ${cards}
+    <div class="ask rv">
+      <div><h3>${esc(r.askTitle)}</h3><p>${esc(r.askText)}</p></div>
+      ${w3 ? `<button class="btn btn-ghost" type="button" id="open-review">${esc(r.askButton)}${icon.arrow}</button>` : ''}
+    </div>
+  </div>
+  ${w3 ? `
+  <dialog class="modal" id="review-modal" aria-labelledby="rv-title">
+    <button class="player-x modal-x" type="button" aria-label="Fermer">${icon.close}</button>
+    <form class="form form-modal" id="review-form" action="https://api.web3forms.com/submit" method="POST" novalidate data-endpoint="https://api.web3forms.com/submit">
+      <h2 id="rv-title" class="h3">${esc(r.askButton)}</h2>
+      <input type="hidden" name="access_key" value="${esc(w3)}"><input type="hidden" name="subject" value="Nouvel avis client pour le site ${esc(c.site.name)}"><input type="hidden" name="from_name" value="Avis site ${esc(c.site.name)}">
+      <div class="hp" aria-hidden="true"><label for="r-site">Ne pas remplir</label><input id="r-site" name="botcheck" tabindex="-1" autocomplete="off"></div>
+      <div class="f2">
+        <div class="field"><label for="r-name">Prénom</label><input id="r-name" name="name" autocomplete="given-name" required maxlength="60"></div>
+        <div class="field"><label for="r-business">Votre commerce</label><input id="r-business" name="business" autocomplete="organization" required maxlength="120"></div>
+      </div>
+      <fieldset class="field rate"><legend>Votre note</legend>
+        <div class="rate-in">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" id="r-${n}" name="rating" value="${n}"${n === 5 ? ' checked' : ''}><label for="r-${n}" title="${n} sur 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span class="sr">${n} sur 5</span></label>`).join('')}</div>
+      </fieldset>
+      <div class="field"><label for="r-text">Votre avis</label><textarea id="r-text" name="message" rows="4" required maxlength="600" placeholder="Comment s'est passée la collaboration ? Qu'ont apporté les vidéos ?"></textarea></div>
+      <label class="check"><input type="checkbox" id="r-ok" name="publication" value="J'accepte la publication" required><span>J'accepte que mon avis soit publié sur le site avec mon prénom et le nom de mon commerce.</span></label>
+      <button class="btn btn-light btn-full" type="submit">Envoyer mon avis${icon.arrow}</button>
+      <p class="f-status" role="status" aria-live="polite" data-err="L'envoi n'a pas abouti. Réessayez dans un instant."></p>
+      <div class="f-done" tabindex="-1" hidden>
+        <span class="f-done-ic">${icon.check}</span>
+        <p class="f-done-t">Merci !</p>
+        <p class="f-done-p">Votre avis nous est bien parvenu. Il apparaîtra sur le site après relecture.</p>
+      </div>
+    </form>
+  </dialog>` : ''}
+</section>`;
+};
+
 // ---------- Méthode ----------
 export const process = (c) => `
 <section class="band anth" aria-labelledby="proc-title">
@@ -215,12 +271,12 @@ export const contact = (c) => {
       <div class="field"><label for="f-msg">Description du projet</label><textarea id="f-msg" name="message" rows="5" required maxlength="4000" placeholder="Votre activité, ce que vous aimeriez montrer, vos échéances…"></textarea></div>
       <p class="f-legal">Vos informations servent uniquement à vous répondre. <a href="/mentions-legales/#donnees">En savoir plus</a>.</p>
       <button class="btn btn-light btn-full" type="submit">Envoyer ma demande${icon.arrow}</button>
-      <p class="f-status" id="f-status" role="status" aria-live="polite" data-ok="${esc(s.success)}" data-err="${esc(s.error)}"></p>
-      <div class="f-done" id="f-done" tabindex="-1" hidden>
+      <p class="f-status" role="status" aria-live="polite" data-ok="${esc(s.success)}" data-err="${esc(s.error)}"></p>
+      <div class="f-done" tabindex="-1" hidden>
         <span class="f-done-ic">${icon.check}</span>
         <p class="f-done-t">C'est envoyé !</p>
         <p class="f-done-p">${esc(s.success)}</p>
-        <button class="btn btn-ghost" type="button" id="f-again">Envoyer un autre message</button>
+        <button class="btn btn-ghost f-again" type="button">Envoyer un autre message</button>
       </div>
     </form>
   </div>

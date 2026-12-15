@@ -62,6 +62,7 @@ Tout se fait dans `content.json`, sans toucher au code.
 
 Avec `video`, la vidéo s'ouvre dans un lecteur sur le site. Avec `link`, la carte renvoie vers Instagram ou TikTok. Conseil : vidéos en H.264, moins de 15 Mo, et une image `poster` en .jpg de 900 × 1400 px environ.
 
+- **Avis clients** : les clients laissent un avis avec le bouton « Laisser un avis ». Vous le recevez par e-mail (Web3Forms). Pour le publier, ajoutez-le dans `reviews.items` en suivant le modèle `reviews._exemple` (prénom, commerce, note de 1 à 5, texte). Tant que la liste est vide, seul l'encart « Vous avez travaillé avec nous ? » s'affiche. Ne publiez que de vrais avis.
 - **Mentions légales** : complétez la rubrique `legal` (raison sociale, SIRET, adresse, directeur de la publication).
 
 ## Formulaire de contact (configuration actuelle : FormSubmit)
