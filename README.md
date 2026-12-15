@@ -14,7 +14,9 @@ src/
   assets/js/main.js       ← menu mobile, animations, lecteur vidéo, formulaire
   assets/img/             ← favicon, image de partage (og.png), vos photos
   assets/videos/          ← vos vidéos .mp4
-functions/api/contact.js  ← reçoit le formulaire et l'envoie par e-mail (Resend)
+worker.js                 ← point d'entrée Cloudflare : sert dist/ et /api/contact
+server/contact.js         ← reçoit le formulaire et l'envoie par e-mail (Resend)
+wrangler.jsonc            ← configuration Cloudflare Workers
 public/_headers           ← en-têtes de sécurité et de cache pour Cloudflare
 ```
 
@@ -88,7 +90,7 @@ Créez un dépôt (privé ou public) et envoyez-y ce dossier. Le dossier `dist/`
    - Variable d'environnement `NODE_VERSION` = `20`
 3. **Save and Deploy**. Le site est en ligne sur `https://<nom-du-projet>.pages.dev`. Chaque envoi sur GitHub le republie automatiquement.
 
-Le dossier `functions/` est détecté tout seul : l'adresse `/api/contact` fonctionne sans autre réglage.
+Pour Pages, copiez `server/contact.js` dans `functions/api/contact.js` afin que `/api/contact` fonctionne.
 
 ### 3. Activer l'envoi du formulaire
 

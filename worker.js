@@ -1,5 +1,5 @@
 // Point d'entrée Cloudflare Workers : sert le site (dossier dist/) et le formulaire (/api/contact).
-import { onRequestPost } from './functions/api/contact.js';
+import { onRequestPost } from './server/contact.js';
 
 export default {
   async fetch(request, env) {

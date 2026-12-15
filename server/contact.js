@@ -1,7 +1,7 @@
-// Cloudflare Pages Function : reçoit le formulaire de contact (POST /api/contact)
+// Fonction du Worker : reçoit le formulaire de contact (POST /api/contact)
 // et l'envoie par e-mail via Resend (https://resend.com).
 //
-// Variables à définir dans Cloudflare : Pages → votre projet → Settings → Variables and Secrets
+// Variables à définir dans Cloudflare : Workers & Pages → studio-bro-site → Settings → Variables and Secrets
 //   RESEND_API_KEY  (secret)   clé API Resend
 //   CONTACT_TO                 adresse qui reçoit les demandes, ex. contact@studiobro.fr
 //   CONTACT_FROM               expéditeur sur un domaine vérifié dans Resend,
