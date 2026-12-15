@@ -105,9 +105,9 @@
     "title": "Nos formules mensuelles",
     "intro": "Des vidéos chaque mois pour rester visible sur les réseaux, avec un prix clair.",
     "packs": [
-      { "name": "Pack Starter", "price": "99 €", "period": "/mois", "points": ["4 vidéos courtes", "Montage et sous-titres", "Musique et effets"], "featured": false },
-      { "name": "Pack Business", "price": "179 €", "period": "/mois", "points": ["8 vidéos courtes", "Tournage sur place", "Montage professionnel", "Sous-titres et effets"], "featured": true, "badge": "Recommandé" },
-      { "name": "Pack Premium", "price": "299 €", "period": "/mois", "points": ["12 vidéos courtes", "Tournage sur place", "Montage avancé", "Publication sur TikTok et Instagram", "Calendrier de contenu"], "featured": false }
+      { "name": "Pack Starter", "price": "99 €", "period": "/mois TTC", "points": ["4 vidéos courtes", "Montage et sous-titres", "Musique et effets"], "featured": false },
+      { "name": "Pack Business", "price": "179 €", "period": "/mois TTC", "points": ["8 vidéos courtes", "Tournage sur place", "Montage professionnel", "Sous-titres et effets"], "featured": true, "badge": "Recommandé" },
+      { "name": "Pack Premium", "price": "299 €", "period": "/mois TTC", "points": ["12 vidéos courtes", "Tournage sur place", "Montage avancé", "Publication sur TikTok et Instagram", "Calendrier de contenu"], "featured": false }
     ],
     "oneOff": {
       "title": "Besoin d'une vidéo ponctuelle ?",
