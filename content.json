@@ -130,8 +130,8 @@
       { "title": "Accompagnement personnalisé", "text": "Deux interlocuteurs qui connaissent votre activité et la suivent." }
     ],
     "partners": [
-      { "name": "Prénom Nom", "role": "Cofondateur", "bio": "Présentation à compléter : parcours, spécialité, ce qui vous anime dans la vidéo.", "photo": "" },
-      { "name": "Prénom Nom", "role": "Cofondateur", "bio": "Présentation à compléter : parcours, spécialité, ce qui vous anime dans la vidéo.", "photo": "" }
+      { "name": "Antonino Doro", "role": "Cofondateur", "bio": "Présentation à compléter : parcours, spécialité, ce qui vous anime dans la vidéo.", "photo": "" },
+      { "name": "Antony Soares", "role": "Cofondateur", "bio": "Présentation à compléter : parcours, spécialité, ce qui vous anime dans la vidéo.", "photo": "" }
     ]
   },
 
