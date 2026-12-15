@@ -222,8 +222,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Pied de page ---------- */
 .ft { background: var(--black); border-top: 1px solid var(--line-d); padding: 64px var(--gut) 32px; }
 .ft-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-bottom: 48px; }
-.ft-logo { font: 700 clamp(36px, 5vw, 64px)/.95 var(--display); letter-spacing: -.035em; }
-.ft-tag { margin-top: 12px; color: var(--g-300); }
+.ft-logo { width: clamp(150px, 16vw, 210px); height: auto; }
+.ft-tag { margin-top: 18px; color: var(--g-300); }
 .ft ul { display: grid; gap: 10px; }
 .ft a { text-decoration: none; color: var(--g-300); transition: color .2s; }
 .ft a:hover { color: var(--off); }

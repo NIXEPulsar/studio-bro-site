@@ -69,7 +69,7 @@ export const footer = (c, { home = true } = {}) => {
 <footer class="ft">
   <div class="wrap ft-top">
     <div>
-      <p class="ft-logo">${esc(c.site.name)}</p>
+      <img class="ft-logo" src="/assets/img/logo-empile-blanc.svg" alt="${esc(c.site.name)}" width="188" height="112">
       <p class="ft-tag">${esc(c.hero.tagline)}</p>
     </div>
     <nav aria-label="Pied de page">
