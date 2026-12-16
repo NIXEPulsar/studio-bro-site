@@ -7,9 +7,12 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/stats", "/stats/"]
   },
   // Garde les variables définies dans le tableau de bord Cloudflare à chaque déploiement
   "keep_vars": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Statistiques de visite : petite base SQLite (Durable Object), incluse dans l'offre gratuite
+  "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }]
 }

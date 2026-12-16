@@ -14,7 +14,8 @@ src/
   assets/js/main.js       ← menu mobile, animations, lecteur vidéo, formulaire
   assets/img/             ← favicon, image de partage (og.png), vos photos
   assets/videos/          ← vos vidéos .mp4
-worker.js                 ← point d'entrée Cloudflare : sert dist/ et /api/contact
+worker.js                 ← point d'entrée Cloudflare : sert dist/, /api/contact et /stats
+server/stats.js           ← statistiques de visite et tableau de bord privé /stats
 server/contact.js         ← reçoit le formulaire et l'envoie par e-mail (Resend)
 wrangler.jsonc            ← configuration Cloudflare Workers
 public/_headers           ← en-têtes de sécurité et de cache pour Cloudflare
@@ -124,6 +125,15 @@ cp .dev.vars.example .dev.vars   # puis mettez votre vraie clé
 node build.mjs
 npx wrangler pages dev dist
 ```
+
+## Statistiques de visite (tableau de bord privé)
+
+Le site compte lui-même ses visites, sans cookies ni service extérieur : pages vues, provenance (Instagram, Google, QR code…), appareils, villes, et les clics importants (formulaire envoyé, avis, vidéos, packs, Instagram, e-mail). Tout est visible sur **/stats** (ex. https://studio-bro-site.studiobro.workers.dev/stats).
+
+- **Mot de passe (une seule fois)** : Cloudflare → Workers & Pages → studio-bro-site → Settings → Variables and Secrets → Add → type *Secret*, nom `STATS_PASSWORD`. À la connexion, l'identifiant peut être n'importe quoi.
+- Ouvrir /stats sur un appareil fait que vos propres visites depuis cet appareil ne sont plus comptées.
+- Pour savoir combien de personnes viennent d'un support précis, ajoutez `?src=nom` au lien, par exemple `…workers.dev/?src=qr` pour le QR code de la fiche, ou `?src=instagram` dans la bio.
+- Code : `server/stats.js` (stockage dans un Durable Object SQLite, offre gratuite de Cloudflare ; données effacées après 25 mois, aucune IP conservée).
 
 ## Référencement
 

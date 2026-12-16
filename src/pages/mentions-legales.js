@@ -20,7 +20,7 @@ ${header(c, { home: false })}
     <p>Les informations envoyées par le formulaire de contact (nom, entreprise, e-mail, prestation, budget, message) servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni cédées, et sont conservées le temps nécessaire à nos échanges, au maximum trois ans après le dernier contact.</p>
     <p>Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à ${v(c.contact.email)}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
     <h2>Cookies</h2>
-    <p>Ce site n'utilise pas de cookies publicitaires ni de traceurs de mesure d'audience.</p>
+    <p>Ce site n'utilise aucun cookie. Pour connaître sa fréquentation, nous comptons les pages vues et quelques clics (formulaire, vidéos, liens) de façon anonyme : aucune adresse IP n'est conservée, aucun profil n'est créé et rien n'est partagé avec des tiers. Ces statistiques, hébergées chez Cloudflare, sont effacées au bout de 25 mois.</p>
   </div></section>
 </main>
 ${footer(c, { home: false })}`;

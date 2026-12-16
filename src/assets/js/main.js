@@ -3,6 +3,27 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  // Statistiques de visite (sans cookies) : pages vues et clics importants, lus dans /stats
+  let notrack = false;
+  try { notrack = localStorage.getItem('sb-notrack') === '1'; } catch {}
+  const track = (k, l = '') => {
+    if (notrack || (location.protocol !== 'https:' && location.hostname !== 'localhost')) return;
+    const qs = new URLSearchParams(location.search);
+    const body = JSON.stringify({ k, l, p: location.pathname, r: document.referrer, s: qs.get('utm_source') || qs.get('src') || '' });
+    try { navigator.sendBeacon?.('/api/track', body) || fetch('/api/track', { method: 'POST', body, keepalive: true }); } catch {}
+  };
+  track('pageview');
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a, button');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.includes('instagram.com')) track('instagram');
+    else if (href.startsWith('mailto:')) track('email');
+    else if (a.dataset.service) track('cta', a.dataset.service);
+    else if (a.dataset.video) track('video', a.dataset.title || '');
+    else if (a.id === 'open-review') track('review_open');
+  });
+
   // En-tête opaque après le début du défilement
   const hd = $('.hd');
   const onScroll = () => hd && hd.classList.toggle('solid', window.scrollY > 24);
@@ -114,6 +135,7 @@
         const data = await res.json().catch(() => ({}));
         const ok = res.ok && (data.ok === true || data.success === true || data.success === 'true');
         if (!ok) throw new Error(data.error || data.message || res.status);
+        track(f.id === 'review-form' ? 'review_sent' : 'contact', f.id === 'review-form' ? '' : ($('#f-service', f)?.value || ''));
         f.reset();
         status.textContent = '';
         f.classList.add('done');
